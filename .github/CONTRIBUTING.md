@@ -37,10 +37,10 @@ Lint:
 $ uv run ruff check . --fix --show-fixes
 ```
 
-Type-check (`[tool.mypy] strict = true`):
+Type-check the package, tests, and project configuration:
 
 ```console
-$ uv run mypy .
+$ uv run ty check .
 ```
 
 Test:

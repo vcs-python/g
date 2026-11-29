@@ -38,11 +38,11 @@ ruff:
 watch_ruff:
 	if command -v entr > /dev/null; then ${PY_FILES} | entr -c $(MAKE) ruff; else $(MAKE) ruff entr_warn; fi
 
-mypy:
-	uv run mypy `${PY_FILES}`
+ty:
+	uv run ty check .
 
-watch_mypy:
-	if command -v entr > /dev/null; then ${PY_FILES} | entr -c $(MAKE) mypy; else $(MAKE) mypy entr_warn; fi
+watch_ty:
+	uv run ty check --watch .
 
 format_markdown:
 	prettier --parser=markdown -w *.md docs/*.md docs/**/*.md CHANGES

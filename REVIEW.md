@@ -30,12 +30,12 @@ Do not `BLOCK` against `<base>:REVIEW.md`'s prior owner row when a pull request 
 - **Asymmetric marker detection across `.git`, `.svn`, and `.hg`**: Check standard checkouts, nested subdirectories, git worktrees/submodules (`.git` file), and non-repository directories (`tmp_path`) together.
 - **Import-time side effects or runtime dependencies**: Keep `src/g/__init__.py` import-pure (`logging.basicConfig` stays inside `run()`, never at module import) and keep runtime dependencies empty.
 - **Partial process or stream state**: When `run()` spawns a child VCS process (`wait=True` vs `communicate()`), ensure stdout/stderr pipes and non-zero return codes remain observable to callers without deadlocking or leaving zombie children.
-- **Unpinned upstream workarounds**: Record temporary VCS or tooling workarounds in `.github/workarounds.toml` verified by `scripts/check_workarounds.py`.
+- **Unpinned upstream workarounds**: Record temporary VCS or tooling workarounds in `.github/workarounds.toml` verified by the shared `check-workarounds` action in CI.
 
 ## 2. Regression baseline and decision
 
 1. For bug fixes and behavioral changes, reproduce the failure on `<base>` (or on `<pre_fix_head>` when fixing a defect introduced earlier in the same open pull request) through `run()` or `find_repo_type()` against a real `tmp_path` directory layout.
-2. Verify the production-only revert check fails the new test inside the real owner call (for behavioral changes), then run `uv run ruff check .`, `uv run ruff format . --check`, `uv run ty check .`, `uv run py.test`, and `PYTHONDONTWRITEBYTECODE=1 uv run python -B scripts/check_workarounds.py`.
+2. Verify the production-only revert check fails the new test inside the real owner call (for behavioral changes), then run `uv run ruff check .`, `uv run ruff format . --check`, `uv run ty check .`, `uv run py.test`, and the shared `libtmux/.github/actions/check-workarounds` action, which CI runs.
 3. Emit `BLOCK` or `NO FINDINGS` (plus optional non-blocking `NOTE` items). Before emitting `BLOCK` on placement, weigh any boundary-adapter or ownership-transfer counter-case and state a concrete test, command, or code observation that would prove the finding wrong.
 
 ## 3. Verdict

@@ -23,6 +23,8 @@ was asked for.
 - Documentation, user-facing text, `CHANGES`, commit messages, docstrings,
   source comments, logging, and CLI/error text:
   [.github/WRITING.md](.github/WRITING.md)
+- Design, planning, and pull request review decisions:
+  [REVIEW.md](REVIEW.md)
 - Environment, the gates, tests, documentation builds, releases, and pull
   requests: [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md)
 
@@ -42,6 +44,8 @@ stated twice, the file listed above is the one that governs.
   for every change to the public API, CLI, configuration, or output.
 - A passing gate is evidence only once it has been shown capable of
   failing. Pair a new test with a deliberate break that proves it bites.
+- Before planning code changes, check the owning function and sibling VCS
+  paths against [REVIEW.md](REVIEW.md).
 - Keep this file lean: delete a line whose removal would not cause a
   mistake; push a multi-step procedure into a skill and a path-specific
   rule into a nested `AGENTS.md`.

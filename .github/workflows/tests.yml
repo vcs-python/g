@@ -38,6 +38,9 @@ jobs:
       - name: Type-check with ty
         run: uv run ty check .
 
+      - name: Check declared workarounds
+        uses: libtmux/.github/actions/check-workarounds@22703e1b8ee1c176ca72d9ffc9520f2ca0ce3a85 # main
+
       - name: Test with pytest
         run: uv run py.test --cov=./ --cov-report=xml
 

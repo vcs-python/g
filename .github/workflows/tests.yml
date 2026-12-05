@@ -38,6 +38,9 @@ jobs:
       - name: Type-check with ty
         run: uv run ty check .
 
+      - name: Check declared workarounds
+        run: PYTHONDONTWRITEBYTECODE=1 uv run python -B scripts/check_workarounds.py
+
       - name: Test with pytest
         run: uv run py.test --cov=./ --cov-report=xml
 

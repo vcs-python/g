@@ -23,12 +23,6 @@ classifiers = [
   "Topic :: Utilities",
   "Topic :: System :: Shells",
 ]
-packages = [
-  { include = "*", from = "src" },
-]
-include = [
-  { path = "tests", format = "sdist" },
-]
 readme = 'README.md'
 keywords = [
   "g",
@@ -42,13 +36,12 @@ keywords = [
   "update",
   "libvcs",
 ]
-homepage = "https://g.git-pull.com"
-
 [project.urls]
-"Bug Tracker" = "https://github.com/vcs-python/g/issues"
+Homepage = "https://g.git-pull.com"
 Documentation = "https://g.git-pull.com"
 Repository = "https://github.com/vcs-python/g"
-Changes = "https://github.com/vcs-python/g/blob/master/CHANGES"
+Changelog = "https://g.git-pull.com/history.html"
+Issues = "https://github.com/vcs-python/g/issues"
 
 [project.scripts]
 g = 'g:run'

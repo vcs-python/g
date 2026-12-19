@@ -126,6 +126,8 @@ sphinx-ux-autodoc-layout = false
 sphinx-ux-badges = false
 # Check new ty releases as soon as they are available.
 ty = false
+# Adopt ruff releases immediately, bypassing the global cooldown.
+ruff = false
 
 [tool.ty.rules]
 dynamic-function-decorator-return = "error"
